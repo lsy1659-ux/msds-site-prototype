@@ -180,9 +180,10 @@ body {
   gap: 8px;
   align-content: start;
   padding: 14px 16px;
-  border: 3px solid #111111;
+  border: 3px solid #000000;
   border-radius: 4px;
   background: #ffffff;
+  color: #000000;
 }
 
 .label-card.is-selected {
@@ -240,8 +241,23 @@ body {
   letter-spacing: 0.04em;
 }
 
+/* 고시(화학물질의 분류·표시 및 물질안전보건자료에 관한 기준) 제8조 ①:
+ * 경고표지의 바탕은 흰색, 글씨와 테두리는 검정색. 신호어 "위험"도 검정으로 찍는다.
+ * 붉은색은 그림문자 테두리에만 쓴다(같은 조 ③). */
 .label-signal.is-danger {
-  color: var(--label-danger);
+  color: #000000;
+}
+
+/* 표지에 찍히는 작은 글씨(문구 제목 · 그림 이름 · 안내)도 같은 이유로 검정. */
+.label-card .label-block h3,
+.label-card .label-supplier h3,
+.label-card .label-pictogram figcaption,
+.label-card .label-compact-note,
+.label-card .label-legal-note,
+.label-card .label-block-note,
+.label-card .label-none,
+.label-card .label-signal.is-none {
+  color: #000000;
 }
 
 .label-size-large .label-signal { font-size: 1.6rem; }
@@ -450,11 +466,7 @@ select:focus-visible {
  * 바탕이 흰색이면 글자도 검정이어야 한다. 화면 색을 물려받으면 안 보인다. */
 [data-theme="dark"] .label-card,
 [data-theme="dark"] .label-card * {
-  color: #17211f;
-}
-
-[data-theme="dark"] .label-card .label-signal.is-danger {
-  color: #d71920;
+  color: #000000;
 }
 
 [data-theme="dark"] .label-card .label-missing {
@@ -462,13 +474,7 @@ select:focus-visible {
   border-color: #d71920;
 }
 
-[data-theme="dark"] .label-card .label-none,
-[data-theme="dark"] .label-card .label-block h3,
-[data-theme="dark"] .label-card .label-supplier h3,
-[data-theme="dark"] .label-card .label-pictogram figcaption,
-[data-theme="dark"] .label-card .label-compact-note,
-[data-theme="dark"] .label-card .label-legal-note,
-[data-theme="dark"] .label-card .label-block-note,
+/* 표지에 찍히지 않는 고르기 칸만 흐리게 둔다. */
 [data-theme="dark"] .label-card .label-card-pick {
   color: #5d6865;
 }
